@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mohit Kataria</title>
+<meta name="description" content="Mohit Kataria, Applied AI Architect. Building AI systems and testing where they break, with research on how language models read Hindi and Hinglish.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Mohit Kataria, Applied AI Architect">
+<meta property="og:description" content="Building AI systems and testing where they break, with research on how language models read Hindi and Hinglish.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="band">
+  <nav aria-label="Main">
+    <a href="#projects">Research</a>
+    <a href="#agents">AI at work</a>
+    <a href="#experience">Experience</a>
+    <a href="#research">Questions</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button id="view" type="button" aria-pressed="false" disabled>View page as tokens</button>
+</header>
+
+<main id="main">
+<section class="hero">
+  <h1 aria-label="Mohit Kataria">
+    <span class="tiles" aria-hidden="true"><span class="c0">Mo<i>21346</i></span><span class="c1">hit<i>6712</i></span><span class="c2 gap">K<i>6478</i></span><span class="c3">at<i>5732</i></span><span class="c4">aria<i>28086</i></span></span>
+  </h1>
+  <div class="tiles hindi" lang="hi" role="img" aria-label="मोहित कटारिया"><span class="c0">मोह<i>11083</i></span><span class="c1">ित<i>5708</i></span><span class="c2 gap">कट<i>9862</i></span><span class="c3">ारिया<i>24402</i></span></div>
+  <p class="band note">This is how a language model reads my name: five tokens in English, four in Hindi. I trained the tokenizer that made these splits.</p>
+</section>
+
+<section class="band intro">
+  <div>
+    <h2>I build AI systems and test where they break.</h2>
+    <p class="role">Applied AI Architect, working toward AI research engineering</p>
+  </div>
+  <div>
+    <p>I have spent 11+ years building automation, document intelligence and data platforms for insurance and analytics companies. Today I lead four developers at EXL. In my own time I study how language models work, from how they read Hinglish to how they reason.</p>
+    <p class="actions"><a class="btn" href="#projects">See the research</a> <a class="btn line" href="#agents">See AI at work</a> <!--resume--><a class="btn line" href="Mohit_Kataria_Resume.pdf" download>Download resume</a><!--/resume--> <a class="btn line" href="#contact">Contact me</a></p>
+  </div>
+</section>
+
+<section class="band try" id="tokenizer">
+  <div>
+    <h2>Type something and see it the way a model does</h2>
+    <p>This is my tokenizer, running in your browser. Nothing you type leaves this page.</p>
+    <label for="text">English, Hindi or Hinglish</label>
+    <textarea id="text" rows="3" maxlength="600" spellcheck="false">mera claim अभी तक process nahi hua 😊</textarea>
+    <div class="presets" id="presets"></div>
+  </div>
+  <div>
+    <div class="out" id="out" aria-live="polite"><span class="tok c0">mera</span><span class="tok c1">claim</span><span class="tok c2">अभी</span><span class="tok c3">तक</span><span class="tok c4">process</span><span class="tok c0">nahi</span><span class="tok c1">hua</span><span class="tok c2">😊</span></div>
+    <dl id="stats"><div><dt>Tokens</dt><dd>8</dd></div><div><dt>Words</dt><dd>8</dd></div><div><dt>Tokens per word</dt><dd>1.00</dd></div></dl>
+    <p class="small" id="status">Loading the 32,000-token vocabulary…</p>
+  </div>
+</section>
+
+<section class="band" id="projects">
+  <h2>Research, written up like short papers</h2>
+
+  <article class="paper wide">
+    <div class="text">
+      <h3>A tokenizer for the way Hindi is typed online</h3>
+      <p><b>Abstract.</b> People mix Devanagari, Romanized Hindi, English and emoji in one sentence. I trained a 32,000-token BPE tokenizer for that mix and compared it with XLM-R, a widely used multilingual model.</p>
+      <p><b>Method.</b> I trained on Hindi Wikipedia plus Romanized and Hinglish datasets, changing one thing at a time. Byte fallback handles unknown characters, and a whitespace-preserving design makes every encoding reversible.</p>
+      <p><b>Limitations.</b> It is still worse than XLM-R on Romanized Hindi, which is the next thing to fix. Fewer tokens does not prove that a model trained on it would perform better. The release is experimental and for non-commercial use.</p>
+      <p><a href="https://github.com/mohitkataria-25/indic-bpe-tokenizer">Code and experiment log</a></p>
+    </div>
+    <figure>
+      <figcaption><b>Results.</b> Tokens per word, where shorter is better. It beats XLM-R on four of five text types, with no unknown tokens and no decoding errors.</figcaption>
+      <div id="bars"></div>
+      <p class="small">8,108 native Hindi sentences and 1,000 for each other type.</p>
+    </figure>
+  </article>
+
+  <article class="paper">
+    <h3>Building language models from the inside</h3>
+    <p><b>Abstract.</b> I am building each part of a language model by hand to understand why it works. It starts with a GPT-style model in PyTorch and continues with the reasoning model below.</p>
+    <ol class="path"><li class="c4">Tokenizer</li><li class="c1">Attention</li><li class="c3">Transformer blocks</li><li class="c0">Training loop</li><li class="c2">Fine-tuning</li><li class="now">Reasoning model<span>In progress</span></li></ol>
+    <div class="two">
+      <p><b>Method.</b> The GPT code covers embeddings, multi-head attention, training, text generation, and fine-tuning for classification and instructions. It follows Sebastian Raschka's book <i>Build a Large Language Model (From Scratch)</i>.</p>
+      <p><b>Limitations.</b> Tests check the core parts against PyTorch's own, but I have not published a full training run yet. <a href="https://github.com/mohitkataria-25/build-llm-from-scratch">Code</a></p>
+    </div>
+  </article>
+
+  <article class="paper wide" id="reasoning">
+    <div class="text">
+      <h3>Teaching a small model to reason</h3>
+      <p><b>Abstract.</b> How do you get a small language model to reason better, and how do you know that it did? I am testing this on Qwen3-0.6B, a small open model, with maths problems. This work is in progress.</p>
+      <p><b>Method.</b> A grader checks whether two maths answers are equal, even when they are written differently. Around it I built answer voting, self-correction, and GRPO, a kind of reinforcement learning that rewards correct answers. It follows Sebastian Raschka's book <i>Build a Reasoning Model (From Scratch)</i>.</p>
+      <p><b>Baseline.</b> Before any training of mine, Qwen's own reasoning version solves 259 of 500 test problems (51.8%).</p>
+      <p><b>Limitations.</b> My training runs are under 30 steps long and have not been shown to improve the model yet.</p>
+      <p><a href="https://github.com/mohitkataria-25/build-llm-from-scratch/tree/main/reasoning_model">Code and results</a></p>
+    </div>
+    <figure>
+      <figcaption><b>What I learned first.</b> Each square is one step of my latest training run. Only two of 20 earned any reward, so the model had almost nothing to learn from.</figcaption>
+      <ol class="steps" role="img" aria-label="20 training steps. Only steps 2 and 14 earned a reward."><li>1</li><li class=hit>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li><li>13</li><li class=hit>14</li><li>15</li><li>16</li><li>17</li><li>18</li><li>19</li><li>20</li></ol>
+      <p class="small">Next: more attempts per problem and a longer answer limit.</p>
+    </figure>
+  </article>
+</section>
+
+<section class="band agents" id="agents">
+  <h2>AI at work, with a person in charge</h2>
+  <div class="agent">
+    <div>
+      <h3>A support agent that looks up its facts</h3>
+      <p><b>Abstract.</b> Customers write in Hindi, English and Hinglish. This agent works out what they want, looks up the facts with tools, and hands over to a person when it should.</p>
+      <p><b>Method.</b> The model only picks the language, the request and the order number. Order and refund facts always come from tools. If the model fails or is unsure, fixed rules take over.</p>
+      <p><b>Results.</b> In a live test on 12 messages, the version using Claude got 10 fully right and the rules alone got 11. The agent has 555 automated tests.</p>
+      <p><b>Limitations.</b> Twelve messages is a small test, and the order data is made up. It is not in use with real customers yet.</p>
+    </div>
+    <div class="run">
+      <p id="runlabel">Pick a message to see what the agent did</p>
+      <div class="presets" id="runs" role="group" aria-labelledby="runlabel"></div>
+      <div id="trace" aria-live="polite"></div>
+      <p class="small">Recorded runs from the agent's rule-based mode, using sample orders.</p>
+    </div>
+  </div>
+
+  <div class="pair">
+    <article class="paper">
+      <h3>KiranaLedger: from paper notebook to accounts</h3>
+      <p><b>Abstract.</b> Small shops in India keep credit in a handwritten notebook. This mobile app reads a photo of the page and turns it into customer balances, stock and reports, in English, Hindi or Hinglish.</p>
+      <ol class="flow"><li class="c1">Photograph the page</li><li class="c4">Claude reads the handwriting</li><li class="c2">The owner checks every line<span>Nothing is saved without this step</span></li><li class="c3">Accounts and stock update</li></ol>
+      <p><b>Results.</b> On a real handwritten page, it classified all 12 lines correctly. The two on-device text readers I tried produced nothing usable on real handwriting.</p>
+      <p><b>Limitations.</b> One page is a first check, not a benchmark. The app is an early version.</p>
+    </article>
+    <article class="paper">
+      <h3>RAG with Trust</h3>
+      <p><b>Abstract.</b> A RAG system can sound right and still make things up. This pipeline has a second model grade every answer.</p>
+      <ol class="flow"><li class="c1">Retrieve passages</li><li class="c0">Write an answer</li><li class="c4">Judge scores it<span>Grounded in the text? 1 to 5</span><span>Answers the question? 1 to 5</span></li></ol>
+      <p><b>Results.</b> One call returns the answer, the source passages, and both scores with the judge's reasoning. No benchmark scores are published yet.</p>
+      <p><b>Limitations.</b> A judge model can be wrong too. Comparing its scores with human ratings is the natural next test.</p>
+      <p><a href="https://github.com/mohitkataria-25/RAG-With-Trust">Code</a></p>
+    </article>
+  </div>
+</section>
+
+<section class="band">
+  <h2>More work</h2>
+  <ul class="list">
+    <li><a href="https://github.com/mohitkataria-25/claude-agent-research-assistant">Agentic research assistant</a><p>Claude plans, picks between web search, a calculator and document lookup, and repeats until it can answer. It can pause for approval before using a tool.</p></li>
+    <li><span class="t">Agentic ETL</span><p>LangGraph prototypes in which an agent reads a data schema, writes transformation code, runs it and learns from errors. A person approves the result.</p></li>
+    <li><a href="https://github.com/mohitkataria-25/colliderops-ai">ColliderOpsAI</a><p>A prototype that takes CERN open data through ETL, model training, an API and a LangGraph assistant. Its scores check that the pipeline runs and are not physics results.</p></li>
+    <li><a href="https://github.com/mohitkataria-25/AI-ML-Portfolio">ReneWind</a><p>A config-driven neural network training pipeline with MLflow tracking and archived runs. The saved run reached 92.8% recall and 65.5% precision on test data.</p></li>
+    <li><a href="https://github.com/mohitkataria-25/AI-ML-Portfolio/tree/main/used-cars-price-prediction">Used-car prices</a><p>Random forest, XGBoost and a neural network compared on one dataset. XGBoost was best, with a test R² of 0.94.</p></li>
+    <li><a href="https://github.com/mohitkataria-25/AI-ML-Portfolio/tree/main/NeuralNetworks/MnistFeedForwardClassifier">MNIST digits</a><p>Feedforward networks of different depths, compared and refactored from a notebook into a Python project.</p></li>
+  </ul>
+</section>
+
+<section class="band exp" id="experience">
+  <h2>Eleven years of AI and automation that has to work on a normal Tuesday</h2>
+  <ul class="facts">
+    <li><b>146 million</b>document records in a migration I supported</li>
+    <li><b>About 80%</b>less manual triage and fewer SLA breaches, from automation I contributed to</li>
+    <li><b>5.3× faster</b>for one policy in an actuarial model, from about 35 seconds to 6.6 on CPU</li>
+  </ul>
+
+  <div class="job">
+    <div><h3>EXL</h3><p>Senior Manager, AI and Analytics<br>India<br>June 2026 to present</p></div>
+    <ul>
+      <li>Lead four developers building a Python actuarial engine and its client integrations.</li>
+      <li>Built two complex actuarial models myself, turning spreadsheet logic into modular, validated Python.</li>
+      <li>Developing a GPU-ready version with checks that its numbers match. GPU benchmarking is still in progress.</li>
+      <li>Contribute to the design of agentic workflows for onboarding, valuation and reconciliation.</li>
+      <li>Building a proof of concept that reconciles data across flat files and Redshift with Snowflake Cortex and PySpark.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div><h3>Homesite / American Family Insurance</h3><p>Senior Engineer, AI and Automation Platform Lead<br>Boston and Austin, USA<br>December 2015 to January 2026</p></div>
+    <ul>
+      <li>Contributed to a LangGraph and RAG workflow that read correspondence, looked up policies and proposed actions. Uncertain cases went to a person.</li>
+      <li>Developed OCR and NLP workflows for scans, PDFs and email.</li>
+      <li>Supported the document migration with restartable batches and audit trails.</li>
+      <li>Built production data pipelines on AWS with Python, PySpark and Airflow, with automated tests, CI/CD and monitoring.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div><h3>Homesite / American Family Insurance</h3><p>Software Engineer, Platform and Document Automation<br>Boston, USA<br>January to November 2015</p></div>
+    <ul><li>Built Java and Python services for document intake, OCR and metadata capture.</li></ul>
+  </div>
+
+  <div class="cols">
+    <div><h3>Education</h3><p>Post Graduate Program in Artificial Intelligence, Great Learning and The University of Texas at Austin, 2025 to 2026</p><p>Master of Business Administration, Suffolk University, Boston</p></div>
+    <div><h3>Certifications</h3><p>PCAP, 2024<br>Apache Spark and Python, 2023<br>Apache Airflow, 2023<br>Certified DocFinity Architect, 2016</p></div>
+    <div><h3>Skills</h3><p>LangGraph, LangChain, RAG, vector search, PyTorch, OCR, NLP, LLM evaluation</p><p>Python, SQL, PySpark, Airflow, AWS, Snowflake, PostgreSQL</p><p>FastAPI, Docker, CI/CD, testing, monitoring, performance profiling, mentoring</p></div>
+  </div>
+</section>
+
+<section class="band research" id="research">
+  <h2>Questions I want to work on</h2>
+  <p>I want to work where research meets engineering: turning ideas about language models into experiments other people can run and trust.</p>
+  <ul>
+    <li><h3>How should a model read text that switches script and language mid-sentence?</h3><p>Language models for Indian languages</p></li>
+    <li><h3>When can one model be trusted to judge another?</h3><p>Evaluation</p></li>
+    <li><h3>What can be learned by building the parts by hand?</h3><p>Model internals and reasoning</p></li>
+    <li><h3>Which controls let an agent use tools safely in a regulated business?</h3><p>Reliable agents</p></li>
+  </ul>
+</section>
+</main>
+
+<footer class="band" id="contact">
+  <h2>Let's talk</h2>
+  <p>I'm interested in applied AI architect and research engineering roles, and in collaborating on Indic language AI or evaluation.</p>
+  <p class="links"><a href="mailto:mokataria@gmail.com">mokataria@gmail.com</a><a href="https://www.linkedin.com/in/mohit-k-5241bb99/">LinkedIn</a><a href="https://github.com/mohitkataria-25">GitHub</a></p>
+  <p class="small">The tokenizer on this page is an experimental, non-commercial release. <a href="https://github.com/mohitkataria-25/indic-bpe-tokenizer/blob/main/release/hindi-hinglish-bpe-tokenizer-v0.1-experimental-frozen/DATASET_LICENSE_NOTICE.md">Training data and licences</a></p>
+</footer>
+<script src="tokenizer.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
