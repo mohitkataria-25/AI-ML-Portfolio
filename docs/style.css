@@ -124,3 +124,14 @@ footer h2{margin-bottom:14px}
 .exp h2{margin-bottom:40px}
 .strip .all{grid-column:1/-1}
 @media(max-width:820px){.strip{grid-template-columns:minmax(0,1fr)}}
+
+.quick{display:flex;flex-wrap:wrap;gap:0 18px;margin-left:auto;font-weight:600}
+.quick a{display:flex;align-items:center;min-height:44px}
+.vs{margin-top:32px!important}
+.scroll{overflow-x:auto;margin-top:10px}
+.cmp{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.cmp th,.cmp td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--rule);white-space:nowrap}
+.cmp th:first-child{text-align:left;font-weight:400}.cmp thead th{font-weight:600;color:var(--soft)}
+.cmp .me th{font-weight:600}.cmp .me{background:light-dark(#ece6ff,#2c2640)}
+.cmp .best{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
+.cmp+p,.scroll+p{margin-top:10px}
