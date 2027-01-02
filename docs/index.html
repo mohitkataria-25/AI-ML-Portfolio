@@ -8,6 +8,13 @@
 <meta property="og:title" content="Mohit Kataria, Applied AI Architect">
 <meta property="og:description" content="Building AI systems and testing where they break, with research on how language models read Hindi and Hinglish.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://mohitkataria-25.github.io/AI-ML-Portfolio/">
+<meta property="og:image" content="https://mohitkataria-25.github.io/AI-ML-Portfolio/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mohit Kataria, Applied AI Architect. The name split into five coloured tokens.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://mohitkataria-25.github.io/AI-ML-Portfolio/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;600&family=JetBrains+Mono:wght@400;600&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap">
@@ -23,6 +30,7 @@
     <a href="#research">Questions</a>
     <a href="#contact">Contact</a>
   </nav>
+  <p class="quick"><a href="Mohit_Kataria_Resume.pdf" download>Resume (PDF)</a><a href="https://github.com/mohitkataria-25">GitHub</a><a href="https://www.linkedin.com/in/mohit-k-5241bb99/">LinkedIn</a><a href="mailto:mokataria@gmail.com">Email</a></p>
   <button id="view" type="button" aria-pressed="false" disabled>View page as tokens</button>
 </header>
 
@@ -83,20 +91,37 @@
   <article class="paper wide">
     <div class="text">
       <h3>A tokenizer for the way Hindi is typed online</h3>
+      <p><b>Question.</b> Can a small vocabulary built for the way Hindi is typed online beat general ones that are four to eight times larger?</p>
+      <p><b>Hypothesis.</b> It should need fewer tokens for Hindi and Romanized Hindi, and more for English, where it spends little of its vocabulary.</p>
       <p><b>Abstract.</b> People mix Devanagari, Romanized Hindi, English and emoji in one sentence. I trained a 32,000-token BPE tokenizer for that mix and compared it with XLM-R, a widely used multilingual model.</p>
       <p><b>Method.</b> I trained on Hindi Wikipedia plus Romanized and Hinglish datasets, changing one thing at a time. Byte fallback handles unknown characters, and a whitespace-preserving design makes every encoding reversible.</p>
       <p><b>Limitations.</b> It is still worse than XLM-R on Romanized Hindi, which is the next thing to fix. Fewer tokens does not prove that a model trained on it would perform better. The release is experimental and for non-commercial use.</p>
-      <p><a href="https://github.com/mohitkataria-25/indic-bpe-tokenizer">Code and experiment log</a></p>
+      <p><a href="https://github.com/mohitkataria-25/indic-bpe-tokenizer">Code and experiment log</a> · <a href="https://github.com/mohitkataria-25/indic-bpe-tokenizer/tree/main/results">Download the results (CSV)</a></p>
     </div>
     <figure>
       <figcaption><b>Results.</b> Tokens per word, where shorter is better. It beats XLM-R on four of five text types, with no unknown tokens and no decoding errors.</figcaption>
       <div id="bars"></div>
       <p class="small">8,108 native Hindi sentences and 1,000 for each other type.</p>
+      <p class="vs"><b>Against current models.</b> Tokens per word on 100 hand-written customer-support messages. Lower is better, and the lowest in each column is underlined.</p>
+      <div class="scroll" tabindex="0" role="region" aria-label="Comparison with five other tokenizers">
+      <table class="cmp">
+        <thead><tr><th scope="col">Tokenizer</th><th scope="col">Hindi</th><th scope="col">Romanized</th><th scope="col">Hinglish</th><th scope="col">English</th></tr></thead>
+        <tbody>
+          <tr class="me"><th scope="row">Mine, 32K</th><td class="best">1.29</td><td class="best">1.33</td><td>1.37</td><td>1.65</td></tr>
+          <tr><th scope="row">Gemma 3, 262K</th><td>1.34</td><td>1.43</td><td class="best">1.30</td><td>1.39</td></tr>
+          <tr><th scope="row">GPT-4o, 200K</th><td>1.63</td><td>1.51</td><td>1.32</td><td class="best">1.27</td></tr>
+          <tr><th scope="row">Llama 3.2, 128K</th><td>2.46</td><td>1.71</td><td>1.42</td><td>1.31</td></tr>
+          <tr><th scope="row">Qwen3, 152K</th><td>4.38</td><td>1.79</td><td>1.47</td><td>1.38</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="small">The hypothesis held: 21% fewer tokens than GPT-4o on Hindi and 12% fewer on Romanized Hindi, but 30% more on English. Overall there was no clear difference. 100 messages is a small test, and on the larger set above it still loses on Romanized Hindi.</p>
     </figure>
   </article>
 
   <article class="paper">
     <h3>Building language models from the inside</h3>
+    <p><b>Question.</b> What do you understand about a language model only after building every part of it yourself?</p>
     <p><b>Abstract.</b> I am building each part of a language model by hand to understand why it works. It starts with a GPT-style model in PyTorch and continues with the reasoning model below.</p>
     <ol class="path"><li class="c4">Tokenizer</li><li class="c1">Attention</li><li class="c3">Transformer blocks</li><li class="c0">Training loop</li><li class="c2">Fine-tuning</li><li class="now">Reasoning model<span>In progress</span></li></ol>
     <div class="two">
@@ -108,16 +133,18 @@
   <article class="paper wide" id="reasoning">
     <div class="text">
       <h3>Teaching a small model to reason</h3>
-      <p><b>Abstract.</b> How do you get a small language model to reason better, and how do you know that it did? I am testing this on Qwen3-0.6B, a small open model, with maths problems. This work is in progress.</p>
+      <p><b>Question.</b> Can a short reinforcement learning run on a laptop make a small model solve more maths problems it has not seen?</p>
+      <p><b>Hypothesis.</b> My runs so far fail because of sampling, not the method. With two answers per problem both are usually wrong, so nothing is learned. Eight answers and a longer limit should give most steps something to learn from. If fewer than a quarter do, the hypothesis is wrong.</p>
+      <p><b>Abstract.</b> I am testing this on Qwen3-0.6B, a small open model, with maths problems. This work is in progress.</p>
       <p><b>Method.</b> A grader checks whether two maths answers are equal, even when they are written differently. Around it I built answer voting, self-correction, and GRPO, a kind of reinforcement learning that rewards correct answers. It follows Sebastian Raschka's book <i>Build a Reasoning Model (From Scratch)</i>.</p>
       <p><b>Baseline.</b> Before any training of mine, Qwen's own reasoning version solves 259 of 500 test problems (51.8%).</p>
-      <p><b>Limitations.</b> My training runs are under 30 steps long and have not been shown to improve the model yet.</p>
-      <p><a href="https://github.com/mohitkataria-25/build-llm-from-scratch/tree/main/reasoning_model">Code and results</a></p>
+      <p><b>Limitations.</b> My training runs are under 30 steps long and have not been shown to improve the model yet. The eight-answer run has not been done.</p>
+      <p><a href="https://github.com/mohitkataria-25/build-llm-from-scratch/tree/main/reasoning_model">Code and results</a> · <a href="https://github.com/mohitkataria-25/build-llm-from-scratch/tree/main/reasoning_model/configs">Run settings</a> · <a href="https://github.com/mohitkataria-25/build-llm-from-scratch/blob/main/reasoning_model/results/grpo_runs/curves.png">Training curves for three runs</a></p>
     </div>
     <figure>
       <figcaption><b>What I learned first.</b> Each square is one step of my latest training run. Only two of 20 earned any reward, so the model had almost nothing to learn from.</figcaption>
       <ol class="steps" role="img" aria-label="20 training steps. Only steps 2 and 14 earned a reward."><li>1</li><li class=hit>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li><li>10</li><li>11</li><li>12</li><li>13</li><li class=hit>14</li><li>15</li><li>16</li><li>17</li><li>18</li><li>19</li><li>20</li></ol>
-      <p class="small">Next: more attempts per problem and a longer answer limit.</p>
+      <p class="small">Across three runs, only 5 of 65 steps had one answer scoring higher than the other, which is what GRPO needs to learn. Next: eight answers per problem and a 512-token limit.</p>
     </figure>
   </article>
 </section>
@@ -127,6 +154,7 @@
   <div class="agent">
     <div>
       <h3>A support agent that looks up its facts</h3>
+      <p><b>Hypothesis.</b> If the model only reads the message and every fact comes from a tool, it cannot invent an order status or a refund.</p>
       <p><b>Abstract.</b> Customers write in Hindi, English and Hinglish. This agent works out what they want, looks up the facts with tools, and hands over to a person when it should.</p>
       <p><b>Method.</b> The model only picks the language, the request and the order number. Order and refund facts always come from tools. If the model fails or is unsure, fixed rules take over.</p>
       <p><b>Results.</b> In a live test on 12 messages, the version using Claude got 10 fully right and the rules alone got 11. The agent has 555 automated tests.</p>
@@ -150,6 +178,7 @@
     </article>
     <article class="paper">
       <h3>RAG with Trust</h3>
+      <p><b>Question.</b> Can a second model tell when an answer is not supported by its sources?</p>
       <p><b>Abstract.</b> A RAG system can sound right and still make things up. This pipeline has a second model grade every answer.</p>
       <ol class="flow"><li class="c1">Retrieve passages</li><li class="c0">Write an answer</li><li class="c4">Judge scores it<span>Grounded in the text? 1 to 5</span><span>Answers the question? 1 to 5</span></li></ol>
       <p><b>Results.</b> One call returns the answer, the source passages, and both scores with the judge's reasoning. No benchmark scores are published yet.</p>
@@ -221,7 +250,7 @@
 <footer class="band" id="contact">
   <h2>Let's talk</h2>
   <p>I'm interested in applied AI architect and research engineering roles, and in collaborating on Indic language AI or evaluation.</p>
-  <p class="links"><a href="mailto:mokataria@gmail.com">mokataria@gmail.com</a><a href="https://www.linkedin.com/in/mohit-k-5241bb99/">LinkedIn</a><a href="https://github.com/mohitkataria-25">GitHub</a></p>
+  <p class="links"><a href="mailto:mokataria@gmail.com">mokataria@gmail.com</a><a href="Mohit_Kataria_Resume.pdf" download>Resume (PDF)</a><a href="https://www.linkedin.com/in/mohit-k-5241bb99/">LinkedIn</a><a href="https://github.com/mohitkataria-25">GitHub</a></p>
   <p class="small">The tokenizer on this page is an experimental, non-commercial release. <a href="https://github.com/mohitkataria-25/indic-bpe-tokenizer/blob/main/release/hindi-hinglish-bpe-tokenizer-v0.1-experimental-frozen/DATASET_LICENSE_NOTICE.md">Training data and licences</a></p>
 </footer>
 <script src="tokenizer.js"></script>
